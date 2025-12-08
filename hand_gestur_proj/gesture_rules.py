@@ -1,5 +1,4 @@
 def detect_gesture(landmarks):
-   
     # Helper: detect which fingers are up
     def fingers_up(lm):
         tips = [4, 8, 12, 16, 20]  # thumb, index, middle, ring, pinky tips
@@ -27,7 +26,7 @@ def detect_gesture(landmarks):
     # ---------------------------------------
     # RULE 2: PEACE ✌️ (index + middle raised)
     # ---------------------------------------
-    if f[1] == True and f[2] == True and f[3] == False and f[4] == False:
+    if f[0] == False and f[1] == True and f[2] == True and f[3] == False and f[4] == False:
         return "PEACE"
     
     if f[0] == False and f[1] == False and f[2] == False and f[3] == False and f[4] == False:
@@ -38,5 +37,11 @@ def detect_gesture(landmarks):
         return "POINTING"
     if f[0] == False and f[1] == True and f[2] == True and f[3] == True and f[4] == True:
         return "FOUR"
+    if f[0] == False and f[1] == True and f[2] == True and f[3] == True and f[4] == False:
+        return "THREE_High"
+    if f[0] == True and f[1] == True and f[2] == False and f[3] == False and f[4] == True:
+        return "THREE_Low"
+    if f[0] == True and f[1] == True and f[2] == False and f[3] == True and f[4] == True:
+        return "3eeb_keda"
     # If no rule matched
     return None

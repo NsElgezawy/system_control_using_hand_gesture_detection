@@ -1,3 +1,4 @@
+
 import mediapipe as mp
 import cv2
 import numpy as np
@@ -5,10 +6,10 @@ import numpy as np
 class HandDetector:
     def __init__(self, 
                  max_num_hands=2,
-                 detection_confidence=0.5,
-                 tracking_confidence=0.5):
+                 detection_confidence=0.9,
+                 tracking_confidence=0.8):
 
-        self.max_num_hhands = max_num_hands
+        self.max_num_hands = max_num_hands
 
         self.mp_hands = mp.solutions.hands
         self.hands = self.mp_hands.Hands(
@@ -25,12 +26,10 @@ class HandDetector:
         return self.hands.process(rgb_frame)
 
     def draw(self, frame, results):
-        """Draw hand skeleton."""
         if results.multi_hand_landmarks:
-            for hand in results.multi_hand_landmarks:
-                self.mp_draw.draw_landmarks(
-                    frame,
-                    hand,
-                    self.mp_hands.HAND_CONNECTIONS
-                )
+            for hand_landmarks, handedness in zip(results.multi_hand_landmarks, results.multi_handedness):
+                label = handedness.classification[0].label  
+                score = handedness.classification[0].score
+
+                self.mp_draw.draw_landmarks(frame, hand_landmarks, self.mp_hands.HAND_CONNECTIONS)
         return frame

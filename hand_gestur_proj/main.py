@@ -9,15 +9,16 @@ from actions import run_action
 def main():
 
     detector = HandDetector(
-        max_num_hands=1,
-        detection_confidence=0.7,
-        tracking_confidence=0.7
+        max_num_hands=2,
+        detection_confidence=0.9,
+        tracking_confidence=0.8
     )
 
     cap = cv2.VideoCapture(0)
     current_gesture = None
     while True:
         ret, frame = cap.read()
+        frame = cv2.flip(frame,1)
         if not ret:
             break
 
@@ -25,10 +26,6 @@ def main():
         results = detector.process(frame_rgb)
 
         gesture_name = None
-# for hand, handedness in zip(results.multi_hand_landmarks,
-#                             results.multi_handedness):
-
-#     label = handedness.classification[0].label
         if results.multi_hand_landmarks:
             for hand, handedness in zip(results.multi_hand_landmarks,results.multi_handedness):
                 label = handedness.classification[0].label
@@ -63,7 +60,7 @@ def main():
         if gesture_name:
             run_action(gesture_name)
 
-        if cv2.waitKey(1) & 0xFF == ord('q'):
+        if cv2.waitKey(1) & 0xFF == ord('0'):
             break
 
     cap.release()
