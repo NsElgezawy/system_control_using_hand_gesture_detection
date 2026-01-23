@@ -1,0 +1,7 @@
+python==3.10
+
+opencv-python>=4.8.0
+mediapipe==0.10.7
+numpy>=1.23.0
+pycaw==20230407
+screen-brightness-control>=0.23.0
