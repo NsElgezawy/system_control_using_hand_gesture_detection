@@ -41,4 +41,5 @@ This project is built with **Python**, **OpenCV**, and **MediaPipe**, and demons
 4. Gesture rules classify the hand pose
 5. Actions are triggered (volume / brightness)
 6. HUD displays current status on screen
+7. press 0 to close Webcams
 
